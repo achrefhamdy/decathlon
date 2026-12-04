@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Caméléon — adaptive product pages. Nuit de l'Info 2026, Decathlon challenge." />
+    <title>Caméléon — every product deserves its own page</title>
+    <script>
+      // apply theme before paint (no flash)
+      try {
+        var s = JSON.parse(localStorage.getItem('cameleon.settings') || '{}').state || {};
+        var m = s.themeMode || 'system';
+        var dark = m === 'dark' || (m === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.lang = s.lang || 'fr';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

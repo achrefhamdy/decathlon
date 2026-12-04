@@ -1,0 +1,209 @@
+/* Five museum rooms, 2006 → 2046. Set on <html data-era="…"> while a product page is open, so the
+   whole chrome (nav, panels, cart) travels in time with the page. Unlayered → wins over Tailwind utilities.
+   The product's own accent colours (from the PageSpec) are kept: the chameleon changes era, not identity. */
+
+/* ======================================================================= 2006 · Web 2.0 */
+html[data-era="2006"] {
+  --f-display: "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode", Verdana, sans-serif;
+  --f-sans: Verdana, Tahoma, "Lucida Grande", sans-serif;
+  --bg: #e9eff4;
+  --bg-2: #dde6ee;
+  --fg: #23292f;
+  --muted: #5c6872;
+  --line: #b9c6d3;
+  --card: #ffffff;
+  --glass: rgb(255 255 255 / 0.92);
+  --shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+}
+html.dark[data-era="2006"] {   /* Windows Vista "Aero" black glass */
+  --bg: #0a1220;
+  --bg-2: #0f1a2c;
+  --fg: #eaf2ff;
+  --muted: #9fb2cc;
+  --line: rgb(140 180 230 / 0.28);
+  --card: rgb(255 255 255 / 0.06);
+  --glass: rgb(20 32 52 / 0.82);
+  --shadow: 0 4px 16px rgb(0 0 0 / 0.6);
+}
+html[data-era="2006"] body { font-size: 14px; letter-spacing: 0; }
+html[data-era="2006"] .glass {
+  background: linear-gradient(#ffffff, #eef3f7 50%, #e2eaf1 51%, #f3f6f9);
+  border: 1px solid #a9b9c9;
+  box-shadow: inset 0 1px 0 #fff, 0 2px 5px rgb(0 0 0 / 0.18);
+  backdrop-filter: none;
+}
+html.dark[data-era="2006"] .glass {
+  background: linear-gradient(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06) 50%, rgb(0 0 0 / 0.25) 51%, rgb(255 255 255 / 0.05));
+  border: 1px solid rgb(180 210 255 / 0.35);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 4px 20px rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(10px);
+}
+html[data-era="2006"] main :is(.rounded-3xl, .rounded-\[2rem\], .rounded-2xl) { border-radius: 8px; }
+html[data-era="2006"] main .font-display { letter-spacing: -0.01em; }
+html[data-era="2006"] main h2.font-display, html[data-era="2006"] main h1.font-display { text-shadow: 0 1px 0 rgb(255 255 255 / 0.9); }
+html.dark[data-era="2006"] main h2.font-display, html.dark[data-era="2006"] main h1.font-display { text-shadow: 0 1px 2px rgb(0 0 0 / 0.8); }
+
+/* glossy "gel" surface — reused by 2006 components */
+.gel {
+  position: relative;
+  background: linear-gradient(var(--accent), color-mix(in oklab, var(--accent) 70%, black));
+  color: var(--accent-ink);
+  border: 1px solid color-mix(in oklab, var(--accent) 55%, black);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 2px 4px rgb(0 0 0 / 0.3);
+  text-shadow: 0 -1px 0 rgb(0 0 0 / 0.25);
+  overflow: hidden;
+}
+.gel::before {   /* the famous highlight on the upper half */
+  content: "";
+  position: absolute;
+  inset: 1px 1px 50% 1px;
+  border-radius: inherit;
+  border-bottom-left-radius: 40% 30%;
+  border-bottom-right-radius: 40% 30%;
+  background: linear-gradient(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.12));
+  pointer-events: none;
+}
+.web20-stripes {
+  background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.12) 0 6px, transparent 6px 12px);
+}
+.reflect { -webkit-box-reflect: below 2px linear-gradient(transparent 62%, rgb(255 255 255 / 0.38)); }
+.dark .reflect { -webkit-box-reflect: below 2px linear-gradient(transparent 62%, rgb(255 255 255 / 0.16)); }
+@keyframes starburst { to { transform: rotate(360deg); } }
+
+/* ======================================================================= 2016 · Material */
+html[data-era="2016"] {
+  --f-display: "Roboto", system-ui, sans-serif;
+  --f-sans: "Roboto", system-ui, sans-serif;
+  --bg: #fafafa;
+  --bg-2: #f1f1f1;
+  --fg: rgb(0 0 0 / 0.87);
+  --muted: rgb(0 0 0 / 0.54);
+  --line: rgb(0 0 0 / 0.12);
+  --card: #ffffff;
+  --glass: #ffffff;
+  --shadow: 0 3px 5px -1px rgb(0 0 0 / 0.2), 0 6px 10px 0 rgb(0 0 0 / 0.14), 0 1px 18px 0 rgb(0 0 0 / 0.12);
+}
+html.dark[data-era="2016"] {
+  --bg: #121212;
+  --bg-2: #1a1a1a;
+  --fg: rgb(255 255 255 / 0.92);
+  --muted: rgb(255 255 255 / 0.6);
+  --line: rgb(255 255 255 / 0.12);
+  --card: #1e1e1e;
+  --glass: #242424;
+}
+html[data-era="2016"] .glass {
+  background: var(--glass);
+  border: 0;
+  backdrop-filter: none;
+  box-shadow: 0 2px 4px -1px rgb(0 0 0 / 0.2), 0 4px 5px 0 rgb(0 0 0 / 0.14), 0 1px 10px 0 rgb(0 0 0 / 0.12);
+}
+html[data-era="2016"] main :is(.rounded-3xl, .rounded-\[2rem\], .rounded-2xl, .rounded-xl) { border-radius: 4px; }
+html[data-era="2016"] main .font-display { font-weight: 400; letter-spacing: 0; }
+html[data-era="2016"] main h1.font-display { font-weight: 300; }
+html[data-era="2016"] main .eyebrow { font-family: "Roboto", sans-serif; letter-spacing: 0.15em; font-weight: 500; }
+.md-card { background: var(--card); border-radius: 4px; box-shadow: 0 1px 3px rgb(0 0 0 / 0.2), 0 1px 1px rgb(0 0 0 / 0.14), 0 2px 1px -1px rgb(0 0 0 / 0.12); }
+.ig-ring { background: conic-gradient(from 200deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+/* duotone (Spotify, 2015-16): shadows → dark tint (lighten), highlights → light tint (multiply) */
+.duotone { position: relative; isolation: isolate; background: #fff; }
+.duotone img { filter: grayscale(1) contrast(1.45) brightness(0.9); }
+.duo-dark { position: absolute; inset: 0; background: color-mix(in oklab, var(--accent-2) 55%, #000); mix-blend-mode: lighten; pointer-events: none; }
+.duo-light { position: absolute; inset: 0; background: color-mix(in oklab, var(--accent) 85%, #fff); mix-blend-mode: multiply; pointer-events: none; }
+@keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+/* ======================================================================= 2036 · spatial */
+html[data-era="2036"] {
+  --f-display: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
+  --f-sans: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
+  --bg: #eef2f8;
+  --bg-2: #e3e9f3;
+  --fg: #0a1020;
+  --muted: #56627a;
+  --line: rgb(40 70 140 / 0.16);
+  --card: rgb(255 255 255 / 0.6);
+  --glass: rgb(255 255 255 / 0.55);
+  --holo: linear-gradient(120deg, #5ef2ff, #b56bff 35%, #ff7ad9 55%, #ffe66b 75%, #5ef2ff);
+}
+html.dark[data-era="2036"] {
+  --bg: #04060e;
+  --bg-2: #070b18;
+  --fg: #e8f3ff;
+  --muted: #8193b3;
+  --line: rgb(94 242 255 / 0.14);
+  --card: rgb(94 242 255 / 0.035);
+  --glass: rgb(8 14 30 / 0.55);
+}
+html[data-era="2036"] .glass {
+  background: linear-gradient(90deg, transparent 8%, rgb(94 242 255 / 0.75), rgb(181 107 255 / 0.75) 60%, transparent 92%) top / 100% 1px no-repeat, var(--glass);
+  backdrop-filter: blur(22px) saturate(1.6);
+  border: 1px solid rgb(94 242 255 / 0.22);
+  box-shadow: inset 0 0 40px -20px rgb(94 242 255 / 0.25), 0 30px 80px -30px rgb(0 0 0 / 0.55);
+}
+html:not(.dark)[data-era="2036"] .glass { border-color: rgb(60 90 200 / 0.2); }
+html[data-era="2036"] main :is(.rounded-3xl, .rounded-\[2rem\]) { border-radius: 14px; }
+html[data-era="2036"] main .font-display { letter-spacing: -0.02em; }
+.holo-text {
+  background: var(--holo, linear-gradient(120deg, #5ef2ff, #b56bff, #ff7ad9, #ffe66b, #5ef2ff));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: holo 6s linear infinite;
+}
+.holo-border {
+  border: 1px solid transparent;
+  background: linear-gradient(var(--bg), var(--bg)) padding-box, var(--holo, linear-gradient(120deg, #5ef2ff, #b56bff, #ff7ad9)) border-box;
+}
+@keyframes holo { to { background-position: -200% 0; } }
+.spatial-grid {
+  background-image: linear-gradient(rgb(94 242 255 / 0.28) 1px, transparent 1px), linear-gradient(90deg, rgb(94 242 255 / 0.28) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: grid-run 2.4s linear infinite;
+}
+html:not(.dark) .spatial-grid { background-image: linear-gradient(rgb(60 90 200 / 0.18) 1px, transparent 1px), linear-gradient(90deg, rgb(60 90 200 / 0.18) 1px, transparent 1px); }
+@keyframes grid-run { to { background-position: 0 60px; } }
+@keyframes scanmask { 0% { mask-position: 0 -45%; -webkit-mask-position: 0 -45%; } 100% { mask-position: 0 145%; -webkit-mask-position: 0 145%; } }
+@keyframes scan { 0% { top: -4%; } 100% { top: 104%; } }
+
+/* ======================================================================= 2046 · regenerative */
+html[data-era="2046"] {
+  --f-display: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --f-sans: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --bg: #f3ede2;
+  --bg-2: #ebe3d4;
+  --fg: #1d1a15;
+  --muted: #6e665a;
+  --line: rgb(29 26 21 / 0.1);
+  --card: rgb(255 252 245 / 0.5);
+  --glass: rgb(250 246 238 / 0.55);
+}
+html.dark[data-era="2046"] {
+  --bg: #05070a;
+  --bg-2: #080b10;
+  --fg: #ecf3ee;
+  --muted: #7f8d88;
+  --line: rgb(124 245 200 / 0.1);
+  --card: rgb(124 245 200 / 0.03);
+  --glass: rgb(5 7 10 / 0.45);
+}
+html[data-era="2046"] .glass { border-color: transparent; backdrop-filter: blur(30px); }
+html[data-era="2046"] main .font-display { font-weight: 360; letter-spacing: -0.02em; font-variation-settings: "SOFT" 100, "WONK" 1; }
+html[data-era="2046"] main h1.font-display, html[data-era="2046"] main h2.font-display { font-style: italic; }
+html[data-era="2046"] main :is(.rounded-3xl, .rounded-2xl) { border-radius: 28px; }
+@keyframes aurora {
+  0% { transform: translate(-10%, -5%) rotate(0deg) scale(1); }
+  50% { transform: translate(8%, 6%) rotate(20deg) scale(1.15); }
+  100% { transform: translate(-10%, -5%) rotate(0deg) scale(1); }
+}
+
+/* time-machine warp streaks */
+.warp {
+  background: repeating-conic-gradient(from 0deg, rgb(255 255 255 / 0.0) 0deg 4deg, rgb(255 255 255 / 0.5) 4deg 4.4deg);
+  mask-image: radial-gradient(circle, transparent 8%, black 60%);
+}
+
+/* 2006 boxes: modern display sizes shrink back to 2006 proportions */
+html[data-era="2006"] main .era06 :is(blockquote, .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl, .md\:text-4xl, .md\:text-5xl, .md\:text-6xl) {
+  font-size: 1.3rem !important;
+  line-height: 1.4 !important;
+}

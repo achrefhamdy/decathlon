@@ -1,0 +1,16 @@
+backend/.venv/
+backend/.env
+backend/*.db*
+__pycache__/
+frontend/node_modules/
+frontend/dist/
+secrets.txt
+backend/media/
+.env
+
+# local / private
+#script#
+\#*#
+theme/
+*.log
+.vscode/

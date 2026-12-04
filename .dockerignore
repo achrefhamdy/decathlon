@@ -1,0 +1,14 @@
+# never ship secrets or local state into the image
+secrets.txt
+**/.env
+backend/.venv
+backend/*.db*
+backend/media
+**/__pycache__
+frontend/node_modules
+frontend/dist
+theme
+#script#
+deploy/storage
+.git
+*.log

@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@import "@fontsource-variable/unbounded";
+@import "@fontsource-variable/manrope";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/600.css";
+@import "@fontsource/roboto/300.css";
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/fraunces";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ tokens
+   All visual identity lives here + in product themes (--accent/--accent-2 are set
+   per page from the PageSpec). Swap these when the national theme is revealed. */
+:root {
+  --f-display: "Unbounded Variable", "Unbounded", system-ui, sans-serif;
+  --f-sans: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --bg: #f3f1ea;
+  --bg-2: #e9e6dc;
+  --fg: #0d0e10;
+  --muted: #5d626b;
+  --line: rgb(13 14 16 / 0.1);
+  --card: rgb(255 255 255 / 0.55);
+  --glass: rgb(255 255 255 / 0.6);
+  --accent: #4f5bff;
+  --accent-2: #00b39b;
+  --accent-ink: #ffffff;
+  --brand-a: #7bc800;
+  --brand-b: #00b39b;
+  --brand-c: #4f5bff;
+  --shadow: 0 30px 80px -30px rgb(20 20 40 / 0.25);
+  color-scheme: light;
+}
+.dark {
+  --bg: #07080a;
+  --bg-2: #0e1013;
+  --fg: #f1efe8;
+  --muted: #8b9099;
+  --line: rgb(255 255 255 / 0.09);
+  --card: rgb(255 255 255 / 0.035);
+  --glass: rgb(14 16 19 / 0.62);
+  --accent: #c6ff3d;
+  --accent-2: #4f5bff;
+  --accent-ink: #07080a;
+  --brand-a: #c6ff3d;
+  --brand-b: #4fd1c5;
+  --brand-c: #6b74ff;
+  --shadow: 0 30px 80px -30px rgb(0 0 0 / 0.8);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-glass: var(--glass);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-ink: var(--accent-ink);
+  --font-display: var(--f-display);
+  --font-sans: var(--f-sans);
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ------------------------------------------------------------------ base */
+html {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  font-family: var(--f-sans);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  transition: background-color 0.5s var(--ease-out-expo), color 0.5s var(--ease-out-expo);
+}
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+button { cursor: pointer; }
+img { user-select: none; -webkit-user-drag: none; }
+
+/* custom cursor hides the native one only on fine pointers */
+@media (pointer: fine) {
+  html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor [role="button"] { cursor: none; }
+  html.has-cursor input, html.has-cursor textarea { cursor: text; }
+}
+
+/* ------------------------------------------------------------------ utilities */
+@utility glass {
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid var(--line);
+}
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--brand-a), var(--brand-b) 45%, var(--brand-c));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+}
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+@utility hairline { border-color: var(--line); }
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* film grain — subtle texture over everything */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.2s steps(6) infinite;
+}
+.dark .grain::after { opacity: 0.08; }
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-1%, 3%); }
+  80% { transform: translate(3%, 1%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes marquee-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.animate-marquee { animation: marquee var(--dur, 40s) linear infinite; }
+.animate-marquee-rev { animation: marquee-rev var(--dur, 40s) linear infinite; }
+
+@keyframes hue { to { filter: hue-rotate(360deg); } }
+.animate-hue { animation: hue 8s linear infinite; }
+
+@keyframes shimmer { to { background-position: -200% 0; } }
+.skeleton {
+  background: linear-gradient(90deg, var(--card) 0%, var(--line) 50%, var(--card) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* topographic contour pattern (expedition cards) */
+.topo {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'><g fill='none' stroke='white' stroke-opacity='0.13'><path d='M-20 60 C40 20 80 100 140 60 S220 20 260 70'/><path d='M-20 90 C40 50 80 130 140 90 S220 50 260 100'/><path d='M-20 120 C40 80 80 160 140 120 S220 80 260 130'/><path d='M-20 150 C40 110 80 190 140 150 S220 110 260 160'/><path d='M-20 180 C40 140 80 220 140 180 S220 140 260 190'/></g></svg>");
+}
+/* diagonal speed stripes (sprint cards) */
+.stripes {
+  background-image: repeating-linear-gradient(-55deg, rgb(0 0 0 / 0.07) 0 14px, transparent 14px 28px);
+}
+
+/* reduced motion: kill decorative animation globally */
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+input[type="range"] { accent-color: var(--accent); }

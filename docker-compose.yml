@@ -1,0 +1,40 @@
+# Caméléon on a shared VPS — every port lives in 1300–1399.
+#   caddy → 0.0.0.0:${PUBLIC_PORT:-1380}  public entrance (the ONLY port to open in the firewall)
+#   app   → 127.0.0.1:${APP_PORT:-1301}   internal, not reachable from outside
+# Host network so the app reaches the host's Ollama on 127.0.0.1:11434.
+services:
+  app:
+    build: .
+    image: cameleon:latest
+    container_name: cameleon
+    restart: unless-stopped
+    network_mode: host
+    env_file: backend/.env
+    environment:
+      HOST: 127.0.0.1
+      PORT: ${APP_PORT:-1301}
+      DB_PATH: /data/cameleon.db
+      MEDIA_DIR: /data/media
+      ALLOW_PRIVATE_URLS: "0"
+    volumes:
+      - cameleon-data:/data
+
+  caddy:
+    image: caddy:2
+    container_name: cameleon-caddy
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      PUBLIC_PORT: ${PUBLIC_PORT:-1380}
+      APP_PORT: ${APP_PORT:-1301}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+
+volumes:
+  cameleon-data:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,15 @@
+# Shared VPS: plain HTTP on one port from the 1300–1399 range (no 80/443 → no automatic HTTPS).
+{
+	admin off
+	auto_https off
+}
+
+:{$PUBLIC_PORT} {
+	encode zstd gzip
+	request_body {
+		max_size 40MB
+	}
+	reverse_proxy 127.0.0.1:{$APP_PORT} {
+		flush_interval -1   # stream NDJSON (image agent, imports) without buffering
+	}
+}
