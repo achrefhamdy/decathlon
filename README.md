@@ -5,8 +5,8 @@
 
 | | |
 |---|---|
-| 🌐 **Démo en ligne** | **http://51.79.172.182:1380** |
-| 💻 **Code source** | **https://github.com/achrefhamdy/decathlon** |
+| **Démo en ligne** | **http://51.79.172.182:1380** |
+| **Code source** | **https://github.com/achrefhamdy/decathlon** |
 | 🎬 **Vidéo de démonstration** | *(lien à ajouter)* |
 
 Caméléon lit une fiche produit Decathlon (le JSON fourni par le défi), comprend **quel genre de produit** c'est, puis compose une page de description dont la **mise en page, le ton, les couleurs, les animations et les fonctionnalités** épousent ce produit — et la personne qui la regarde (débutant, expert, cadeau).
@@ -22,7 +22,7 @@ Une paire de chaussettes à 3 € et un vélo gravel à 1 149 € ne devraient j
 
 ---
 
-## 🗺️ Parcours conseillé pour le jury (3 minutes)
+## Parcours conseillé pour le jury (3 minutes)
 
 1. **Accueil** — la vitrine du musée : le même produit traverse les cinq salles 2006 → 2046. Le « parcours du musée » ouvre un produit directement dans une décennie.
 2. **Galerie → Vélo gravel**, puis **Galerie → Chaussettes** : deux pages qui n'ont rien en commun.
@@ -33,7 +33,7 @@ Une paire de chaussettes à 3 € et un vélo gravel à 1 149 € ne devraient j
 
 ---
 
-## 🚀 Lancer le projet
+## Lancer le projet
 
 ### Option A — Docker (c'est ainsi que tourne la démo)
 
@@ -86,7 +86,7 @@ Sans aucune clé, tout fonctionne : le moteur de règles compose les pages, hors
 
 ---
 
-## ✨ Fonctionnalités
+## Fonctionnalités
 
 - **Pages adaptatives par produit et par visiteur** (Auto / Débutant / Expert / Cadeau). Les sections glissent vers leur nouvelle place.
 - **Musée 2006 → 2046** (thème national) : chaque page produit est exposée dans la « salle » d'une décennie du web.
@@ -106,7 +106,7 @@ Sans aucune clé, tout fonctionne : le moteur de règles compose les pages, hors
 - Palette de commandes ⌘K, raccourcis ⇧D (thème) et ⇧L (langue).
 - Accessibilité : respect de `prefers-reduced-motion`, repli 2D quand la 3D est désactivée, focus visibles, navigation clavier (le cadran temporel se pilote aux flèches).
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 product.json ─► normalize ─► profiler (règles) ─► PageSpec (JSON) ─► rendu React
@@ -134,7 +134,7 @@ product.json ─► normalize ─► profiler (règles) ─► PageSpec (JSON) �
 
 ---
 
-## 💬 Commentaires sur la réalisation
+## Commentaires sur la réalisation
 
 ### Choix techniques
 
@@ -145,13 +145,6 @@ product.json ─► normalize ─► profiler (règles) ─► PageSpec (JSON) �
 - **Un seul processus en production.** FastAPI sert l'API et le front compilé. Avec Docker et Caddy, le déploiement tient en une commande.
 - **Le thème national comme principe de design, pas comme décor.** Chaque salle du musée est un vrai système de design de son époque, appliqué à la même fiche produit. C'est la démonstration la plus parlante de l'idée « caméléon » : mêmes données, autre page.
 
-### Usage de l'IA
-
-**Dans le produit :**
-- composition des pages (choix et ordre des sections, ton, rédaction) ;
-- génération de fiches produit depuis une description ;
-- choix de la salle d'époque ;
-- agent d'images (identification du produit, génération CogView).
 
 Trois fournisseurs au choix : un petit modèle **local** (Qwen 2.5 3B via Ollama, aucune donnée ne sort de la machine), **Z.ai GLM-5.3-FlashX** (rapide, peu coûteux, fiable en JSON structuré), ou n'importe quelle API compatible OpenAI.
 
@@ -183,5 +176,3 @@ Les décisions de conception m'appartiennent : le concept caméléon, le découp
 - Les fiches générées par l'IA sont des démonstrations, pas de vrais produits Decathlon.
 
 ---
-
-*Construit en une nuit pour la Nuit de l'Info 2026. Les données produit et la marque Decathlon appartiennent à Decathlon ; ce projet est une démonstration réalisée dans le cadre du défi.*
